@@ -1,5 +1,3 @@
-# MATSEDLAB (v 1.0) – User manual 
-
 March 1st, 2013
 
 Raoul-Marie Couture (rmc@niva.no)
