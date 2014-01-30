@@ -231,7 +231,7 @@ Corresponding m.files
 * MATSEDLAB_02.m 
 * MATSEDLAB_03.m 
 
-**Applications	**
+**Applications**
 Arsenic early diagenesis in lake sediment Seasonality in organic matter benthic fluxes 
             Oscillating boundary conditions 
             With spin-up, average conditions
