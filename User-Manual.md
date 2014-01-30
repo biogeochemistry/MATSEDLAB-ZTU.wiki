@@ -1,17 +1,13 @@
 # MATSEDLAB (v 1.0) – User manual
 
-Version 1.0
-
 March 1st, 2013
 
-Babak Shafei (babak.shafei@eas.gatech.edu)
 Raoul-Marie Couture (raoul.couture@uwaterloo.ca)
+Babak Shafei (babak.shafei@eas.gatech.edu)
 Numbers Zhengkai Tu (z2tu@uwaterloo.ca)
 Philippe Van Cappellen (pvc@uwaterloo.ca)
 
 This software is still under development. 
-
- 
 
 # MATSEDLAB – User manual	1
 ## 1.	Overview
@@ -87,53 +83,53 @@ Locating the MATSEDLAB matrices
 MATSELAB relies on the following matrices to solve the early diagenetic problem. These matrices are found in the m-file MATSEDLAB.m, and they have to be edited to configure MATSEDLAB, especially when adding new reactions and species. 
 
 Names of the species, VarNames:
-    VarNames = {'O2(aq)',...      %u1
-            'Fe(OH)3(s)',...  %u2
-            'FeOOH(s)', ...   %u3
-            'SO4(2-)(aq)', ...%u4
-            'Fe(2+)(aq)', ... %u5
-            'S(-II)(aq)',...  %u6
-            'FeS(s)',...      %u7
-            'S(0)(aq)',...    %u8
-            'S8(s)',...       %u9
-            'FeS2(s)',...     %u10
-            'OMS(s)',...      %u11
-            'OM1(s)',...      %u12
-            'OM2(s)',...      %u13
-            'OMSO(s)'};		%u14
+  `  VarNames = {'O2(aq)',...      %u1`
+            `'Fe(OH)3(s)',...  %u2`
+            `'FeOOH(s)', ...   %u3`
+            `'SO4(2-)(aq)', ...%u4`
+            `'Fe(2+)(aq)', ... %u5`
+            `'S(-II)(aq)',...  %u6`
+            `'FeS(s)',...      %u7`
+            `'S(0)(aq)',...    %u8`
+            `'S8(s)',...       %u9`
+            `'FeS2(s)',...     %u10`
+            `'OMS(s)',...      %u11`
+            `'OM1(s)',...      %u12`
+            `'OM2(s)',...      %u13`
+            `'OMSO(s)'};		%u14`
 
 The transport matrix, f:
 
-f =	[(D_bio+D_O2)*DuDx(1)-w*u(1);...
-D_bio*DuDx(2)-w*u(2);...
-D_bio*DuDx(3)-w*u(3);...
-(D_bio+D_SO4)*DuDx(4)-w*u(4);...
-(D_bio+D_Fe)*DuDx(5)-w*u(5);...
-(D_bio+D_H2S)*DuDx(6)-w*u(6);...
-D_bio*DuDx(7)-w*u(7);...
-(D_bio+D_S0)*DuDx(8)-w*u(8);...
-D_bio*DuDx(9)-w*u(9);...
-D_bio*DuDx(10)-w*u(10);...
-D_bio*DuDx(11)-w*u(11);...
-D_bio*DuDx(12)-w*u(12);...
-D_bio*DuDx(13)-w*u(13);...
-D_bio*DuDx(14)-w*u(14)];%f
-The reaction matrix , s:
+`f =	[(D_bio+D_O2)*DuDx(1)-w*u(1);...`
+`D_bio*DuDx(2)-w*u(2);...`
+`D_bio*DuDx(3)-w*u(3);...`
+`(D_bio+D_SO4)*DuDx(4)-w*u(4);...`
+`(D_bio+D_Fe)*DuDx(5)-w*u(5);...`
+`(D_bio+D_H2S)*DuDx(6)-w*u(6);...`
+`D_bio*DuDx(7)-w*u(7);...`
+`(D_bio+D_S0)*DuDx(8)-w*u(8);...`
+`D_bio*DuDx(9)-w*u(9);...`
+`D_bio*DuDx(10)-w*u(10);...`
+`D_bio*DuDx(11)-w*u(11);...`
+`D_bio*DuDx(12)-w*u(12);...`
+`D_bio*DuDx(13)-w*u(13);...`
+`D_bio*DuDx(14)-w*u(14)];%f`
+`The reaction matrix , s:`
 
-s = [(BC0_O2-u(1))*alfax + (-2*R5-0.25*R6) + (-R1-3*R9)*F;...   
-    	R6/F + (-4*R2);...                                          
-    	-4*R3+4*R9;...                                              
-	(BC0_SO4-u(4))*alfax + R5 + (-0.5*R4+R12-R13)*F;...                    
-    	(BC0_Fe-u(5))*alfax - R6 + (4*R2+4*R3+R7-R_7)*F;...  
-    	(BC0_H2S-u(6))*alfax + (-R5-R10) + (0.5*R4+R7-R_7-R8)*F;... 
-    	-R10/F + (-R7+R_7-4*R9);... 
-    	(BC0_S0-u(8))*alfax + (R11-R_11)*F;...
-    	+4*R9-R11+R_11;...
-   	+R10/F;...
-    	+R8+R13;...
-    	-R1a-R2a-R3a-R4a;...
-    	-R1b-R2b-R3b-R4b;...
-    	-R12];%s
+`s = [(BC0_O2-u(1))*alfax + (-2*R5-0.25*R6) + (-R1-3*R9)*F;...   `
+    	`R6/F + (-4*R2);...                                          `
+    	`-4*R3+4*R9;...                                              `
+	`(BC0_SO4-u(4))*alfax + R5 + (-0.5*R4+R12-R13)*F;...                    `
+    	`(BC0_Fe-u(5))*alfax - R6 + (4*R2+4*R3+R7-R_7)*F;...  `
+    	`(BC0_H2S-u(6))*alfax + (-R5-R10) + (0.5*R4+R7-R_7-R8)*F;... `
+    	`-R10/F + (-R7+R_7-4*R9);... `
+    	`(BC0_S0-u(8))*alfax + (R11-R_11)*F;...`
+    	`+4*R9-R11+R_11;...`
+   	`+R10/F;...`
+    	`+R8+R13;...`
+    	`-R1a-R2a-R3a-R4a;...`
+    	`-R1b-R2b-R3b-R4b;...`
+    	`-R12];%s`
 	
 The boundary matrices, pl, ql, pr, qr :
 
