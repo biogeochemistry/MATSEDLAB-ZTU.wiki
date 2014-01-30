@@ -1,1 +1,3 @@
 Welcome to the MATSEDLAB-ZTU wiki!
+
+MATSEDLAB is a module allowing biogeochemical reactive-transport modeling within MATLAB®. The model development followed the general approach outlined by Van Cappellen and Wang (1996) and Boudreau (1997). Mathematically, a set of partial differential equations (PDEs) defined a coupled transport-reaction system in which all the reactions were described by kinetic expressions; 13 reaction pathways and 11 chemical species were considered in the original code. 
