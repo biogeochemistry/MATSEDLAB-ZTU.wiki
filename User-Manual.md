@@ -1,5 +1,4 @@
-
-MATSEDLAB (v 1.0) – User manual
+# MATSEDLAB (v 1.0) – User manual
 
 Version 1.0
 
@@ -14,47 +13,44 @@ This software is still under development.
 
  
 
-MATSEDLAB – User manual	1
-1.	Overview	3
-2.	Theoretical model	3
-Diagenesis equation:	3
-Boundaries conditions:	4
-3.	Implementing the model in MATLAB	4
-pdepe solver in MATLAB	4
-Deriving a system of partial differential equations	4
-4.	Locating the MATSEDLAB matrices	5
-The transport matrix, f:	5
-The reaction matrix, s:	6
-The boundary matrices, pl, ql, pr, qr:	6
-5.	Defining other properties for the model	7
-Rates of reaction	7
-Other parameters	8
-6.	Running the model	8
-7.	Utilities available with version 1.0	9
-Plotting the results:	10
-Saving the results	10
-Export the results into an EXCEL spreadsheet	11
-Add a species into the model	11
-Calculating and plotting the rate of reactions	11
-Calculating the fluxes	12
-8.	Potential problems and troubleshooting	12
-Time integration failed	12
-Segmentation violation	12
-Long running time:	12
-Specific worksheet not found	13
-DAE of index greater than 1	13
-9.	References cited	14
+# MATSEDLAB – User manual	1
+## 1.	Overview
+## 2.	Theoretical model
+### Diagenesis equation:
+### Boundaries conditions:
+## 3.	Implementing the model in MATLAB	
+### pdepe solver in MATLAB
+### Deriving a system of partial differential equations
+## 4.	Locating the MATSEDLAB matrices	
+### The transport matrix, f:	
+### The reaction matrix, s:
+### The boundary matrices, pl, ql, pr, qr:	
+## 5.	Defining other properties for the model	
+### Rates of reaction	
+### Other parameters	
+## 6.	Running the model	
+## 7.	Utilities available with version 1.0	
+### Plotting the results:	
+### Saving the results	
+### Export the results into an EXCEL spreadsheet	
+### Add a species into the model	
+### Calculating and plotting the rate of reactions	
+### Calculating the fluxes	
+## 8.	Potential problems and troubleshooting	
+### Time integration failed	Segmentation violation	12
+### Long running time:	
+### Specific worksheet not found	
+### DAE of index greater than 1	
+## 9.	References cited	
 
-Overview
+## Overview
 
 MATSEDLAB is a biogeochemical model, which calculates the concentration of different species at each depth for a specific time period, based on the reaction framework, transport processes, and boundary conditions specified by the users. It does so by forming a system of partial differential equations based on the early diagenesis equation, and using the MATLAB built-in solver pdepe to solve the system.
 
 MATSEDLAB is executed through the MATLAB home screen. The execution of MATSEDLAB requires a Windows PC with an active installation of MATLAB (Version 7.6 release R2008a or later ) and MS Excel (Version 2007 or later). It is recommended to allow at least 1GB of space on the hard drive for the model output and 1GB of contiguous random-access memory for the initialization routine.
 Theoretical model
 
-Diagenesis equation :
-
-
+### Diagenesis equation :
 
 where ԑ is the porosity (no units)
           C is the concentration of the species (µmol/g for solid and µmol/cm3 for solute)
@@ -66,8 +62,9 @@ where ԑ is the porosity (no units)
 
 To put the equation in words, the rate of change of concentration is a result of transport (the terms in the square bracket) and reactions. When the porosity is depth-independent, the equation can be simplified to give
  
+### Boundaries conditions: 
 
-Boundaries conditions: At the upper boundary, x = 0 cm:
+At the upper boundary, x = 0 cm:
 C(0,t) = C0(t)		for solute species
 f = -J / Fcon		for solid species (the flux continuity condition)
 where f (= D ∂C/∂x-ϑC) is the transport term, J is the depositional flux, and Fcon is the conversion factor to ensure consistency of units.At the lower boundary:
@@ -90,7 +87,7 @@ Locating the MATSEDLAB matrices
 MATSELAB relies on the following matrices to solve the early diagenetic problem. These matrices are found in the m-file MATSEDLAB.m, and they have to be edited to configure MATSEDLAB, especially when adding new reactions and species. 
 
 Names of the species, VarNames:
-VarNames = {'O2(aq)',...      %u1
+    VarNames = {'O2(aq)',...      %u1
             'Fe(OH)3(s)',...  %u2
             'FeOOH(s)', ...   %u3
             'SO4(2-)(aq)', ...%u4
@@ -104,6 +101,7 @@ VarNames = {'O2(aq)',...      %u1
             'OM1(s)',...      %u12
             'OM2(s)',...      %u13
             'OMSO(s)'};		%u14
+
 The transport matrix, f:
 
 f =	[(D_bio+D_O2)*DuDx(1)-w*u(1);...
