@@ -291,7 +291,9 @@ Other than the plots, input file, and matrix file, all the files specified by th
 `result_save('Result.xlsx')`
 The plots, input file, matrix file, AND Result.xlsx will then all be saved into the folder
 Export the results into an EXCEL spreadsheet: This utility allows the user to exports the result of MATSEDLAB into an excel spreadsheet. By default, the concentrations are extracted from the cell matrix ‘SimValues’, and saved into the file ‘Result.xlsx’. To use this utility, type  “result_store”. Note that the 'SimValues' matrix must be present for the storing function to work. This can be done either by running the model, or by importing a MATLAB .mat file that contains a 'SimValues' cell matrix.
-Add a species into the model: This utility allows for the addition of a new species. It is completely automated. It generates a new m-file (named ‘out_filename’) with the new species, while keeping the old m-file unchanged. If the user is satisfied with the new m-file, he or she can delete the old one and rename the new one with a desirable name. The name of the function is ‘add_species’:
+
+### Add a species into the model: 
+This utility allows for the addition of a new species. It is completely automated. It generates a new m-file (named ‘out_filename’) with the new species, while keeping the old m-file unchanged. If the user is satisfied with the new m-file, he or she can delete the old one and rename the new one with a desirable name. The name of the function is ‘add_species’:
 add_species(filename, species, index, phase, boundary, d_coef)
 where  'filename' is a string indicating the name of the m-file
  	'species' is a string that represent the name of the species (alpha-numeric)
@@ -303,7 +305,8 @@ For Example, the command “add_species('MATSEDLAB.m', 'PO4', 15, 0, 0.5, 100)�
 
 Since this utility works by locating specific strings in the model m-file, and replacing them, it is advised that the user does not significantly change the format of the m-file (particularly the comment lines) unless care is taken to allow the utility to find its location strings. The ‘add_species’ function will stop working if it cannot locate those strings.
 
-Calculating and plotting the rate of reactions: To calculate the rate of reactions as a function of depth and time, type “rate_calculate”. The rate is calculated directly from the concentration at each depth and time and the rate law for each reaction. The 'sol' matrix must be present for this function to work. This can be done either by running the model, or by importing a MATSEDLAB .mat file that contains a 'sol' matrix. The function stores the rate in the matrix “SimRates”. To access the rate matrix, type  “global SimRates”
+### Calculating and plotting the rate of reactions:
+ To calculate the rate of reactions as a function of depth and time, type “rate_calculate”. The rate is calculated directly from the concentration at each depth and time and the rate law for each reaction. The 'sol' matrix must be present for this function to work. This can be done either by running the model, or by importing a MATSEDLAB .mat file that contains a 'sol' matrix. The function stores the rate in the matrix “SimRates”. To access the rate matrix, type  “global SimRates”
 rate_plot
 
 This function will plots the rates of reactions as a function of depth at the end of the simulation period. Alternatively, if the user wants the plots of only a few specific rates, call the function in this way: “rate_plot ('ratename1','ratename2','ratename3',...)”. For example: “rate_plot('R1','R7','R_7')” will only plot these 3 rates.
@@ -317,12 +320,18 @@ The calculated flux will be stored in the global cell matrix 'SimFlux', which is
 
 **Time integration failed: **
 This is one of the most frequent problems concerning this model. It basically means that the solver crashed and failed to solve the system of the partial differential equations. There are many probabilities why this happened, but the detailed discussion has to do with numerical stabilities and is not included here. Most likely, this might be a result of a wide spacing of the spatial domain, or the effect of certain parameters. Try increasing the space resolution, e.g. from 500 points to 1000 points (at the expanse of longer running time). Alternatively, the user is encouraged to go back to the set of parameters, for which the solver worked. Change the parameter one by one, to figure out the one that failed the solver.
-Segmentation violation: This error is not frequently seen. Most of the time this is a result of parallel running of the model, e.g. seven to eight at the same time, which might be needed when fitting the parameters. To resolve this problem, try not to run a higher number of instances of the model, than the number of cores of the CPU. Thus, if the CPU has 4 cores, try not to run 5 or more models at the same time.
-Long running time: Normally, the model should finish running within half an hour. If the running time is too long, it might be a result of certain values being ‘too small’. Try changing the parameters, or even adding the ‘if’ conditions, so that those values will not be ‘too small’. Also, one might find alternative formulation for certain rates of reaction, since experience shows that the solver always works faster with rate laws that are first order with respect to the species.
+
+**Segmentation violation: **
+This error is not frequently seen. Most of the time this is a result of parallel running of the model, e.g. seven to eight at the same time, which might be needed when fitting the parameters. To resolve this problem, try not to run a higher number of instances of the model, than the number of cores of the CPU. Thus, if the CPU has 4 cores, try not to run 5 or more models at the same time.
+
+**Long running time:** 
+Normally, the model should finish running within half an hour. If the running time is too long, it might be a result of certain values being ‘too small’. Try changing the parameters, or even adding the ‘if’ conditions, so that those values will not be ‘too small’. Also, one might find alternative formulation for certain rates of reaction, since experience shows that the solver always works faster with rate laws that are first order with respect to the species.
 
 **Specific worksheet not found: ** 
 This error might occur when using the ‘result_plot’ functionality. If an excel file name is provided (to plot the field data on top of the model simulation), there must be a worksheet for every species specified by ‘VarNames’, even if there is no data for that species. In that case, the sheet will be empty. A template of the excel file is provided, with the name ‘FIELD_DATA.xls’. Note that the names of the sheet have to match the names of the species exactly.
-DAE of index greater than 1: This error occurs when the partial differential equation is not parabolic, e.g. when the bioturbation rate is set to be zero. The pdepe is only capable for solving parabolic-elliptic problems. Therefore, for that case, set the bioturbation rate to be something very small e.g. 0.001, to allow the solver to work. Most of the time, the theoretical model can be well expressed as a system of parabolic equations.
+
+**DAE of index greater than 1:** 
+This error occurs when the partial differential equation is not parabolic, e.g. when the bioturbation rate is set to be zero. The pdepe is only capable for solving parabolic-elliptic problems. Therefore, for that case, set the bioturbation rate to be something very small e.g. 0.001, to allow the solver to work. Most of the time, the theoretical model can be well expressed as a system of parabolic equations.
 
 **Memory - out of bounds:**
  This error mostly occurs on system with less than 4 GB of random-access memory installed because MATSEDLAB required ~ 1 GB of contiguous RAM available for the initialisation of the matrices. Disabling start up programs and performing a clean reboot usually solves the issue.   
