@@ -116,7 +116,8 @@ The transport matrix, f:
 `D_bio*DuDx(12)-w*u(12);...`
 `D_bio*DuDx(13)-w*u(13);...`
 `D_bio*DuDx(14)-w*u(14)];%f`
-`The reaction matrix , s:`
+
+The reaction matrix , s:
 
 `s = [(BC0_O2-u(1))*alfax + (-2*R5-0.25*R6) + (-R1-3*R9)*F;...   `
     	`R6/F + (-4*R2);...                                          `
