@@ -5,8 +5,6 @@ Babak Shafei (babak.shafei@eas.gatech.edu)
 Numbers Zhengkai Tu (z2tu@uwaterloo.ca)
 Philippe Van Cappellen (pvc@uwaterloo.ca)
 
-This software is still under development. 
-
 # MATSEDLAB – User manual	1
 ## 1.	Overview
 ## 2.	Theoretical model
