@@ -10,4 +10,4 @@ Welcome to the MATSEDLAB (version 2012-ZTU) wiki!
 
 **In summary:** If you are interested in exploring diagenetic models in Matlab, you can  (1) explore the MATSEDLAB repository, (2) learn more about Medialab or (3) use the stand-alone version of the MyLake-Sediment module. 
 
-*This repo is not public, you need to gain access  (rmc@niva.no) otherwise this link gives a 404 error.
+*This repo is not public, you need to gain access  (raoul.couture@chm.ulaval.ca) otherwise this link gives a 404 error.
